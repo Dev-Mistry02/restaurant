@@ -14,13 +14,16 @@ app.disable('x-powered-by');
 app.use(helmet());
 const allowedOrigins = (process.env.CLIENT_ORIGIN || 'https://restaurant-spih.onrender.com')
   .split(',')
-  .map(origin => origin.trim());
+  .map(origin => origin.trim().replace(/\/+$/, ''))
+  .filter(Boolean);
 app.use(cors({
   origin: (origin, callback) => {
-    if (!origin || allowedOrigins.includes(origin)) return callback(null, true);
+    if (!origin || allowedOrigins.includes(origin) || allowedOrigins.includes('*')) return callback(null, true);
     callback(new Error('Origin not allowed'));
   },
-  credentials: true
+  credentials: true,
+  methods: ['GET', 'HEAD', 'PUT', 'PATCH', 'POST', 'DELETE', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization']
 }));
 app.use(express.json({ limit: '1mb' }));
 app.use(mongoSanitize());
