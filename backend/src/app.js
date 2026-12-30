@@ -12,21 +12,26 @@ const { notFound, errorHandler } = require('./middleware/error');
 const app = express();
 app.disable('x-powered-by');
 app.use(helmet());
-const allowedOrigins = (process.env.CLIENT_ORIGIN || 'https://restaurant-spih.onrender.com')
-  .split(',')
-  .map(origin => origin.trim().replace(/\/+$/, ''))
-  .filter(Boolean);
 app.use(cors({
-  origin: (origin, callback) => {
-    if (!origin || allowedOrigins.includes(origin) || allowedOrigins.includes('*')) return callback(null, true);
-    callback(new Error('Origin not allowed'));
-  },
+  origin: true,
   credentials: true,
   methods: ['GET', 'HEAD', 'PUT', 'PATCH', 'POST', 'DELETE', 'OPTIONS'],
   allowedHeaders: ['Content-Type', 'Authorization']
 }));
 app.use(express.json({ limit: '1mb' }));
 app.use(mongoSanitize());
+
+app.use((req, res, next) => {
+  const origin = req.headers.origin;
+  if (!origin) return next();
+  res.setHeader('Access-Control-Allow-Origin', origin);
+  res.setHeader('Vary', 'Origin');
+  res.setHeader('Access-Control-Allow-Credentials', 'true');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
+  res.setHeader('Access-Control-Allow-Methods', 'GET,HEAD,PUT,PATCH,POST,DELETE,OPTIONS');
+  if (req.method === 'OPTIONS') return res.sendStatus(204);
+  next();
+});
 
 app.get('/api/health', (req, res) => res.json({ status: 'ok' }));
 app.use('/api/categories', categoryRoutes);
