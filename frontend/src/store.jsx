@@ -2,7 +2,7 @@ import React, { createContext, useContext, useEffect, useState } from 'react'
 import { io } from 'socket.io-client'
 
 const Store = createContext(null)
-const socketUrl = import.meta.env.VITE_SOCKET_URL || 'http://localhost:5000'
+const socketUrl = import.meta.env.VITE_SOCKET_URL || 'https://restaurant-backend-p6ko.onrender.com'
 
 export function StoreProvider({ children }) {
   const [cart, setCart] = useState(() => JSON.parse(localStorage.getItem('cart') || '[]'))
