@@ -3,7 +3,7 @@ const { Server } = require('socket.io');
 function attachSocket(server) {
   const io = new Server(server, {
     cors: {
-      origin: (process.env.CLIENT_ORIGIN || 'http://localhost:5173').split(',').map(origin => origin.trim()),
+      origin: (process.env.CLIENT_ORIGIN || 'https://restaurant-spih.onrender.com').split(',').map(origin => origin.trim()),
       credentials: true
     }
   });

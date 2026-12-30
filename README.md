@@ -40,6 +40,15 @@ Open `http://localhost:5173`.
 
 To access from another device on the same network, open `http://172.20.10.8:5173`. Restart both Vite and the backend after changing host or environment settings.
 
+Hosted URLs:
+
+- Frontend: `https://restaurant-spih.onrender.com`
+- Backend: `https://restaurant-backend-p6ko.onrender.com`
+- Frontend API: `https://restaurant-backend-p6ko.onrender.com/api`
+- Frontend Socket.IO: `https://restaurant-backend-p6ko.onrender.com`
+
+Rebuild/redeploy the frontend after changing `VITE_API_URL` or `VITE_SOCKET_URL`.
+
 ## Environment
 
 Backend environment variables are documented in `backend/.env.example`.

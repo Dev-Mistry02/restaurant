@@ -12,7 +12,7 @@ const { notFound, errorHandler } = require('./middleware/error');
 const app = express();
 app.disable('x-powered-by');
 app.use(helmet());
-const allowedOrigins = (process.env.CLIENT_ORIGIN || 'http://localhost:5173')
+const allowedOrigins = (process.env.CLIENT_ORIGIN || 'https://restaurant-spih.onrender.com')
   .split(',')
   .map(origin => origin.trim());
 app.use(cors({

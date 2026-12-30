@@ -13,6 +13,12 @@ npm run dev
 
 Set `MONGO_URI`, `CLIENT_ORIGIN`, and Cloudinary credentials in `.env`. MongoDB Atlas and Cloudinary are external services.
 
+For Render:
+
+1. In MongoDB Atlas, open **Network Access** and allow Render's outbound access. Atlas IP access lists cannot use a single stable Render IP for all instances; use `0.0.0.0/0` only when appropriate for the project, or use a Render static outbound IP option.
+2. In Render, set `MONGO_URI` to the Atlas connection string and `CLIENT_ORIGIN` to the hosted frontend URL.
+3. Redeploy the service after updating Network Access or environment variables.
+
 ## REST
 
 - `GET/POST /api/categories`, `PUT/DELETE /api/categories/:id`

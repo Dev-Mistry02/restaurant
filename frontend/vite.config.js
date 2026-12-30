@@ -6,11 +6,11 @@ export default defineConfig({
   server: {
     host: '0.0.0.0',
     port: 5173,
-    allowedHosts: ['172.20.10.8', 'localhost']
+    allowedHosts: ['restaurant-spih.onrender.com']
   },
   preview: {
     host: '0.0.0.0',
     port: 5173,
-    allowedHosts: ['172.20.10.8', 'localhost']
+    allowedHosts: ['restaurant-spih.onrender.com']
   }
 })
